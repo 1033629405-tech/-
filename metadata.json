@@ -1,0 +1,8 @@
+{
+  "name": "灵机",
+  "description": "你的随身占卜专家。通过生辰八字与易经卦象，为你提供每日运势指引与决策参考。",
+  "requestFramePermissions": [
+    "accelerometer",
+    "gyroscope"
+  ]
+}

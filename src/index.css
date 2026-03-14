@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Source Han Serif SC", "Noto Serif SC", serif;
+  --font-sans: "Source Han Sans SC", "Noto Sans SC", sans-serif;
+  
+  --color-ink: #1a1a1a;
+  --color-cinnabar: #b22222;
+  --color-gold: #d4af37;
+  --color-paper: #f5f2ed;
+  --color-sandalwood: #3D1C1C;
+  --color-red-sandalwood: #8B2323;
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+  }
+}
+
+.ink-wash {
+  mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+.cinnabar-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.cinnabar-ripple::after {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, #b22222 10%, transparent 10.01%);
+  background-repeat: no-repeat;
+  background-position: 50%;
+  transform: scale(10, 10);
+  opacity: 0;
+  transition: transform 0.5s, opacity 1s;
+}
+
+.cinnabar-ripple:active::after {
+  transform: scale(0, 0);
+  opacity: 0.3;
+  transition: 0s;
+}
+
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
